@@ -27,3 +27,10 @@ tasks.json
 
 # Test results
 TestResults/
+
+# OS & local tooling
+.DS_Store
+Thumbs.db
+.local/
+.claude/
+
