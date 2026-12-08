@@ -119,4 +119,16 @@ public class QueueTests
         Assert.Equal(1, queue.Count);
         Assert.Equal(42, queue.Peek());
     }
+
+    [Fact]
+    public void Constructor_ZeroCapacity_Throws()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Queue<int>(0));
+    }
+
+    [Fact]
+    public void Constructor_NegativeCapacity_Throws()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Queue<int>(-2));
+    }
 }

@@ -6,7 +6,11 @@ public class Stack<T> : IEnumerable<T>
     private T[]  _data;
     private int  _top = -1;
 
-    public Stack(int initialCapacity = 4) => _data = new T[initialCapacity];
+    public Stack(int initialCapacity = 4)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(initialCapacity);
+        _data = new T[initialCapacity];
+    }
 
     public int  Count    => _top + 1;
     public bool IsEmpty  => _top < 0;
@@ -20,7 +24,9 @@ public class Stack<T> : IEnumerable<T>
     public T Pop()
     {
         if (IsEmpty) throw new InvalidOperationException("Stack is empty.");
-        return _data[_top--];
+        var item = _data[_top];
+        _data[_top--] = default!;
+        return item;
     }
 
     public T Peek()

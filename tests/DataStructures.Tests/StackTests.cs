@@ -115,4 +115,16 @@ public class StackTests
         Assert.Equal(1, stack.Count);
         Assert.Equal(99, stack.Peek());
     }
+
+    [Fact]
+    public void Constructor_ZeroCapacity_Throws()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Stack<int>(0));
+    }
+
+    [Fact]
+    public void Constructor_NegativeCapacity_Throws()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Stack<int>(-4));
+    }
 }

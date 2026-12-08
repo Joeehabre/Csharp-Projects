@@ -34,8 +34,8 @@ The data structures are covered by an **xUnit** suite that runs on every push:
 dotnet test
 ```
 
-**46 tests** covering LIFO/FIFO ordering, capacity growth, circular-buffer wrap-around,
-tree traversals, height on balanced vs degenerate trees, empty-collection exceptions,
+**50 tests** covering LIFO/FIFO ordering, capacity growth, circular-buffer wrap-around,
+tree traversals, height on balanced vs degenerate trees, empty-collection and invalid-capacity exceptions,
 and duplicate-key handling.
 
 > Writing these caught a real bug: `BinarySearchTree.Count` was incremented on every

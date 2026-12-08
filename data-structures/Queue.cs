@@ -6,7 +6,11 @@ public class Queue<T> : IEnumerable<T>
     private T[]  _data;
     private int  _head, _tail, _count;
 
-    public Queue(int initialCapacity = 4) => _data = new T[initialCapacity];
+    public Queue(int initialCapacity = 4)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(initialCapacity);
+        _data = new T[initialCapacity];
+    }
 
     public int  Count   => _count;
     public bool IsEmpty => _count == 0;

@@ -16,17 +16,18 @@ public class TaskService
         _nextId   = _tasks.Count > 0 ? _tasks.Max(t => t.Id) + 1 : 1;
     }
 
-    // ── CRUD ─────────────────────────────────────────────────────────────────
-
     public TaskItem Add(string title, Priority priority, DateTime dueDate, string tag = "")
     {
+        if (string.IsNullOrWhiteSpace(title))
+            throw new ArgumentException("Task title cannot be empty.", nameof(title));
+
         var task = new TaskItem
         {
             Id       = _nextId++,
-            Title    = title,
+            Title    = title.Trim(),
             Priority = priority,
             DueDate  = dueDate,
-            Tag      = tag
+            Tag      = tag.Trim()
         };
         _tasks.Add(task);
         Save();
@@ -49,8 +50,6 @@ public class TaskService
         return removed;
     }
 
-    // ── QUERIES (LINQ showcase) ───────────────────────────────────────────────
-
     public IEnumerable<TaskItem> All()       => _tasks.OrderBy(t => t.DueDate);
     public IEnumerable<TaskItem> Pending()   => _tasks.Where(t => t.Status == Status.Pending).OrderBy(t => t.DueDate);
     public IEnumerable<TaskItem> Overdue()   => _tasks.Where(t => t.IsOverdue).OrderBy(t => t.DueDate);
@@ -62,8 +61,6 @@ public class TaskService
     public Dictionary<Priority, int> Stats() =>
         _tasks.GroupBy(t => t.Priority)
               .ToDictionary(g => g.Key, g => g.Count());
-
-    // ── PERSISTENCE ──────────────────────────────────────────────────────────
 
     private void Save() =>
         File.WriteAllText(_filePath, JsonSerializer.Serialize(_tasks,
